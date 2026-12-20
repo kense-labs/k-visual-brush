@@ -1,7 +1,7 @@
 namespace visual_brush;
 
 import std;
-import .internal.core;
+import .internal.visual_brush_core;
 
 struct BrushResult {
     ok:       bool = false,
@@ -17,10 +17,10 @@ fn brush_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn select_points(ax: i64, ay: i64, bx: i64, by: i64, px: i64, py: i64) -> BrushResult {
-    let x0 = core::min_i64(ax, bx);
-    let x1 = core::max_i64(ax, bx);
-    let y0 = core::min_i64(ay, by);
-    let y1 = core::max_i64(ay, by);
+    let x0 = visual_brush_core::min_i64(ax, bx);
+    let x1 = visual_brush_core::max_i64(ax, bx);
+    let y0 = visual_brush_core::min_i64(ay, by);
+    let y1 = visual_brush_core::max_i64(ay, by);
     if x0 == x1 || y0 == y1 {
         return BrushResult { ok: false, rc: 1, .. };
     }
