@@ -12,5 +12,8 @@ fn main() {
 
     let out = visual_brush::select_points(10, 10, 50, 50, 60, 20);
     assert(out.ok && !out.selected);
+    assert(visual_brush::brush_diagnostic(0) == "ok");
+    assert(visual_brush::brush_diagnostic(1) == "empty_brush_selection");
+    assert(visual_brush::brush_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
